@@ -1,9 +1,8 @@
 import React, { useMemo } from "react";
 import { opportunities } from "../data/opportunities";
 import { formatShortDate } from "../utils/date";
-import ClayCard from "./ClayCard";
 import { Link } from "react-router-dom";
-import { FaGraduationCap } from "react-icons/fa";
+import { ArrowUpRight } from "lucide-react";
 
 const typeLabel = {
   learnership: "Learnership",
@@ -19,77 +18,76 @@ const CurrentOpportunities = () => {
   }, []);
 
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
-        <div>
-          <h2 className="text-3xl md:text-4xl font-bold text-blue-900">
-            Current Learnerships & Internships
+    <section className="bg-white">
+      {/* Editorial Header */}
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10 mb-16 lg:mb-20">
+        <div className="max-w-2xl">
+          <h3 className="text-[10px] tracking-[0.4em] uppercase font-bold text-gray-400 mb-4">
+            Future Talent
+          </h3>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-[#002147] leading-tight">
+            Academic & <span className="italic font-normal">Career</span> Development.
           </h2>
-          <p className="text-blue-900/70 mt-3 max-w-2xl">
-            View opportunities currently running and closing soon.
+          <p className="text-[#343434] mt-8 text-lg md:text-xl font-sans leading-relaxed">
+            Our learnerships and internships are designed to bridge the gap between education 
+            and industry excellence, providing students with critical technical immersion.
           </p>
         </div>
 
         <Link
           to="/programs"
-          className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-cyan-400 text-blue-900 font-semibold clay-pressable"
+          className="group flex items-center gap-4 text-[#002147] text-[11px] tracking-[0.3em] uppercase font-bold transition-all duration-300"
         >
-          View All
+          <span className="border-b border-[#002147] pb-1">View All Programs</span>
+          <ArrowUpRight size={16} className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
         </Link>
       </div>
 
-      {running.length === 0 ? (
-        <ClayCard className="p-8">
-          <p className="text-blue-900/70">No current learnerships/internships found.</p>
-        </ClayCard>
-      ) : (
-        <div className="grid md:grid-cols-3 gap-6">
-          {running.map((o) => (
-            <ClayCard key={o.id} className="p-7 transition-transform hover:-translate-y-1">
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <FaGraduationCap className="text-cyan-500" />
-                    <span className="clay-pill inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold text-blue-900">
-                      {typeLabel[o.category] ?? o.category}
-                    </span>
+      {/* Swiss Grid List */}
+      <div className="border-t border-[#E5E4E2]">
+        {running.length === 0 ? (
+          <div className="py-20 text-center border-b border-[#E5E4E2]">
+            <p className="text-gray-400 font-serif italic text-xl">No active opportunities at this time.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E5E4E2] border-b border-[#E5E4E2]">
+            {running.map((o) => (
+              <div key={o.id} className="p-8 lg:p-12 hover:bg-[#F4F0EC]/50 transition-colors flex flex-col group h-full">
+                <div className="flex items-center gap-4 mb-10">
+                  <span className="text-[9px] tracking-[0.2em] uppercase font-black bg-[#002147] text-white px-3 py-1.5">
+                    {typeLabel[o.category] ?? o.category}
+                  </span>
+                  <span className="text-[10px] tracking-[0.2em] uppercase font-bold text-gray-400">
+                    {o.location}
+                  </span>
+                </div>
+                
+                <h3 className="text-2xl md:text-3xl font-serif text-[#002147] mb-8 leading-[1.2] group-hover:italic transition-all">
+                  {o.title}
+                </h3>
+
+                <p className="text-[#343434] text-sm leading-relaxed mb-10 opacity-70 group-hover:opacity-100 transition-opacity">
+                  {o.description}
+                </p>
+
+                <div className="mt-auto pt-8 border-t border-[#E5E4E2]/50 flex justify-between items-center">
+                  <div className="text-[10px] tracking-[0.1em] uppercase font-bold text-gray-500">
+                    Closes: {formatShortDate(o.applicationDeadline)}
                   </div>
-                  <h3 className="text-lg font-bold text-blue-900 mt-3">
-                    {o.title}
-                  </h3>
+                  <Link 
+                    to="/programs" 
+                    className="text-[#002147] text-xs font-bold border-b border-transparent hover:border-[#002147] transition-all"
+                  >
+                    View Details
+                  </Link>
                 </div>
               </div>
-
-              <div className="mt-4 text-blue-900/70">
-                <p className="text-sm">
-                  <span className="font-semibold">Location:</span> {o.location}
-                </p>
-                <p className="text-sm mt-2">
-                  <span className="font-semibold">Dates:</span> {formatShortDate(o.startDate)} -{" "}
-                  {formatShortDate(o.endDate)}
-                </p>
-                <p className="text-sm mt-2">
-                  <span className="font-semibold">Deadline:</span> {formatShortDate(o.applicationDeadline)}
-                </p>
-              </div>
-
-              <p className="text-blue-900/70 mt-4">{o.description}</p>
-
-              <div className="mt-6">
-                <Link
-                  to="/programs"
-                  className="text-blue-900 font-semibold hover:underline"
-                >
-                  Explore details
-                </Link>
-              </div>
-            </ClayCard>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 };
 
 export default CurrentOpportunities;
-

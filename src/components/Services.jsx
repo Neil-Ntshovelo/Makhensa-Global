@@ -1,11 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FaChalkboardTeacher, FaGraduationCap, FaServer, FaWhatsapp } from "react-icons/fa";
-import { fadeIn } from "../variants";
 import ServiceCard from "./ServiceCard";
-
-
 
 const Services = () => {
   const navigate = useNavigate();
@@ -17,179 +13,79 @@ const Services = () => {
     [navigate]
   );
 
-
-  // Memoized services data
   const services = useMemo(
     () => [
       {
         id: 1,
         title: "Makhensa Global Tech Solutions",
-        icon: FaServer,
+        image: "https://images.pexels.com/photos/17489160/pexels-photo-17489160.jpeg",
         description:
-          "We provide advanced ICT services designed to enhance operational efficiency, improve customer experiences, and support digital transformation for modern businesses.",
+          "Advanced ICT services designed to enhance operational efficiency, improve customer experiences, and support digital transformation for modern enterprise.",
       },
       {
         id: 2,
-        title: "Internships & Learnerships",
-        icon: FaGraduationCap,
+        title: "Makhensa Global Internships & Learnerships",
+        image: "https://images.pexels.com/photos/8117479/pexels-photo-8117479.jpeg",
         description:
-          "Our work-based learning programs provide students with real industry experience while developing professional and technical skills required in today's workplace.",
+          "Work-based learning programs providing students with real industry experience while developing critical technical skills for the modern workplace.",
       },
       {
         id: 3,
-        title: "Professional Training Courses",
-        icon: FaChalkboardTeacher,
+        title: "Makhensa Global Training Courses",
+        image: "https://images.pexels.com/photos/10498800/pexels-photo-10498800.jpeg",
         description:
-          "We offer structured training programs that assess, develop, and certify professional competencies to support career advancement and business growth.",
+          "Structured training programs that assess, develop, and certify professional competencies to support long-term career advancement.",
       },
     ],
     []
   );
 
-
   return (
-    <div className="bg-white">
+    <div className="bg-white selection:bg-[#002147] selection:text-white">
+      {/* SECTION HEADER: Institutional Typography */}
+      <header className="mb-20 lg:mb-32">
+        <h3 className="text-[10px] tracking-[0.5em] uppercase font-black text-gray-400 mb-6">
+          Institutional Capabilities
+        </h3>
+        <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif text-[#002147] leading-[0.95] tracking-tight max-w-4xl">
+          Advancing <span className="italic font-normal">digital</span> excellence through strategic infrastructure.
+        </h2>
+      </header>
 
-      {/* HERO SECTION */}
-      <section className="relative min-h-[70vh] flex items-center justify-center bg-blue-900">
-
-        <div className="relative text-center max-w-4xl px-6">
-
-          <motion.h1
-            variants={fadeIn("down", 0.1)}
-            initial="hidden"
-            animate="show"
-            className="text-4xl md:text-6xl font-bold text-white"
-          >
-            Transforming Ideas Into
-            <span className="text-cyan-400"> Digital Solutions</span>
-          </motion.h1>
-
-          <p className="text-white/80 mt-6 text-lg">
-            Delivering innovative ICT services, professional training,
-            and business solutions that empower organizations and
-            individuals to succeed in the digital economy.
-          </p>
-
-        </div>
-
-      </section>
-
-
-      {/* INTRO SECTION */}
-      <section className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
-
-        <motion.div
-          variants={fadeIn("right", 0.2)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-        >
-          <h2 className="text-4xl font-bold text-blue-900 mb-6">
-            Small Beginnings Lead to
-            <span className="text-cyan-500"> Great Achievements</span>
-          </h2>
-
-          <p className="text-blue-900/70 mb-6 text-lg">
-            At Makhensa Global ICT Services, we believe in empowering
-            businesses and individuals through innovative technology,
-            professional development, and strategic support.
-          </p>
-
-          <p className="text-blue-900/70 text-lg">
-            With over a decade of experience, we provide high-quality
-            ICT solutions, training programs, and industry-focused
-            services that drive growth and long-term success.
-          </p>
-        </motion.div>
-
-
-        <motion.div
-          variants={fadeIn("left", 0.2)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="clay-card rounded-2xl p-12 shadow-xl text-center"
-        >
-          <FaServer className="text-cyan-500 text-7xl mx-auto" />
-          <p className="text-blue-900/70 mt-4">Reliable delivery. Clear outcomes.</p>
-        </motion.div>
-
-      </section>
-
-
-
-      {/* SERVICES GRID */}
-      <section className="max-w-7xl mx-auto px-6 pb-20">
-
-        <div className="text-center mb-16">
-
-          <h2 className="text-4xl font-bold text-blue-900 mb-4">
-            Our Services
-          </h2>
-
-          <p className="text-blue-900/70 max-w-2xl mx-auto">
-            We provide a comprehensive range of ICT services,
-            professional training, and business support solutions
-            designed to help organizations succeed in a digital world.
-          </p>
-
-        </div>
-
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-          {services.map((service) => (
-            <ServiceCard
-              key={service.id}
-              {...service}
-              onReadMore={handleReadMore}
-            />
-          ))}
-
-        </div>
-
-      </section>
-
-
-
-      {/* BUSINESS SECTION */}
-      <section className="bg-blue-900 text-white py-20">
-
-        <div className="max-w-6xl mx-auto px-6 text-center">
-
-          <h2 className="text-4xl font-bold mb-6">
-            Elevating Business Performance With ICT
-          </h2>
-
-          <p className="text-lg text-white/80 max-w-3xl mx-auto">
-            Our dedicated team delivers reliable ICT solutions that
-            help businesses adapt, innovate, and grow in an evolving
-            digital landscape. We combine industry expertise with
-            cutting-edge technology to ensure measurable results.
-          </p>
-
-        </div>
-
-      </section>
-
-
-
-      {/* WHATSAPP CTA */}
-      <div className="fixed bottom-6 right-6 z-50">
-
-        <a
-          href="https://wa.me/0818331003"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full shadow-xl flex items-center gap-2 transition"
-        >
-          Chat With Us
-          <FaWhatsapp />
-        </a>
-
+      {/* SERVICES GRID: High-Density Editorial Grid */}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-8">
+        {services.map((service) => (
+          <ServiceCard
+            key={service.id}
+            {...service}
+            onReadMore={handleReadMore}
+          />
+        ))}
       </div>
 
+      {/* INSTITUTIONAL ANCHOR: Deep Navy Band */}
+      <motion.footer 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+        className="mt-24 md:mt-40 p-8 sm:p-16 md:p-32 bg-[#002147] text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 lg:gap-16 relative overflow-hidden"
+      >
+        <div className="max-w-2xl relative z-10">
+          <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-6 lg:mb-10 leading-[1.1]">Elevating Enterprise <br /> <span className="italic">Performance</span>.</h3>
+          <p className="text-white/60 text-lg sm:text-xl font-sans leading-relaxed">
+            Our dedicated team delivers reliable ICT solutions that help businesses adapt, 
+            innovate, and grow in an evolving digital landscape. We combine industry 
+            expertise with cutting-edge technology to ensure measurable results.
+          </p>
+        </div>
+        <button 
+          onClick={() => navigate('/contact')}
+          className="px-12 py-6 sm:px-16 sm:py-8 bg-white text-[#002147] text-[10px] tracking-[0.4em] uppercase font-black hover:bg-gray-100 transition-all shadow-2xl shrink-0 relative z-10"
+        >
+          Initiate Partnership
+        </button>
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-white opacity-[0.02] -rotate-12 translate-x-1/4"></div>
+      </motion.footer>
     </div>
   );
 };

@@ -6,22 +6,36 @@ import Logo from "./Logo";
 const NavLinks = () => {
   return (
     <>
-      <RouterNavLink to="/" className="text-white font-semibold hover:text-cyan-400 mb-2 transition">
+      <RouterNavLink 
+        to="/" 
+        className={({ isActive }) => 
+          `text-sm tracking-widest uppercase font-bold transition-colors duration-200 ${
+            isActive ? 'text-[#002147] border-b-2 border-[#002147]' : 'text-[#343434] hover:text-[#002147]'
+          }`
+        }
+      >
         Home
       </RouterNavLink>
-      <RouterNavLink to="/programs" className="text-white font-semibold hover:text-cyan-400 mb-2 transition">
-        Programs
-      </RouterNavLink>
-      <RouterNavLink to="/jobs" className="text-white font-semibold hover:text-cyan-400 mb-2 transition">
-        Jobs
-      </RouterNavLink>
-      <RouterNavLink to="/about" className="text-white font-semibold hover:text-cyan-400 mb-2 transition">
+      <RouterNavLink 
+        to="/about" 
+        className={({ isActive }) => 
+          `text-sm tracking-widest uppercase font-bold transition-colors duration-200 ${
+            isActive ? 'text-[#002147] border-b-2 border-[#002147]' : 'text-[#343434] hover:text-[#002147]'
+          }`
+        }
+      >
         About
       </RouterNavLink>
-      <RouterNavLink to="/contact" className="text-white font-semibold hover:text-cyan-400 mb-2 transition">
+      <RouterNavLink 
+        to="/contact" 
+        className={({ isActive }) => 
+          `text-sm tracking-widest uppercase font-bold transition-colors duration-200 ${
+            isActive ? 'text-[#002147] border-b-2 border-[#002147]' : 'text-[#343434] hover:text-[#002147]'
+          }`
+        }
+      >
         Contact Us
       </RouterNavLink>
-
     </>
   );
 }
@@ -48,23 +62,26 @@ const Nav = () => {
 
   return (
       <>
-          <nav className="flex w-1/3 justify-end">
-              <div className="hidden w-full justify-end pr-20 space-x-10 md:flex">
+          <nav className="flex items-center">
+              <div className="hidden space-x-12 md:flex items-center">
                   <NavLinks />
               </div>
-              <div className="md:hidden">
+              <div className="md:hidden ml-4">
                   <button 
                       onClick={toggleMenu} 
-                      className="text-white" 
+                      className="text-[#002147] focus:outline-none" 
                       aria-expanded={isOpen}
                       aria-label="Toggle menu"
                   >
-                      {isOpen ? <X className='bg-white text-blue-900 rounded-full px-1 font-medium' /> : <Menu />}
+                      {isOpen ? <X size={24} /> : <Menu size={24} />}
                   </button>
               </div>
           </nav>
           {isOpen && (
-              <div ref={menuRef} className='flex basis-full flex-col items-center md:hidden bg-blue-900 p-4'>
+              <div 
+                ref={menuRef} 
+                className='absolute top-full left-0 w-full flex flex-col items-center md:hidden bg-white border-b border-[#E5E4E2] py-10 space-y-8 shadow-2xl z-50'
+              >
                   <NavLinks />
               </div>
           )}
@@ -74,9 +91,11 @@ const Nav = () => {
 
 const NavBar = () => {
   return (
-    <header className="bg-blue-900 sticky top-0 flex-wrap z-20 mx-auto flex w-full items-center justify-between p-4 shadow-lg">
-      <Logo />
-      <Nav />
+    <header className="bg-white/95 backdrop-blur-md sticky top-0 z-[100] w-full border-b border-[#E5E4E2] py-2">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between">
+        <Logo />
+        <Nav />
+      </div>
     </header>
   );
 }

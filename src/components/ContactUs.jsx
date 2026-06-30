@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import {
   FaEnvelope,
   FaMapMarkerAlt,
@@ -8,12 +8,10 @@ import {
   FaPhone,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { fadeIn } from "../variants";
 import Contact from "../assets/contact.avif";
 import { useLocation } from "react-router-dom";
 
 const ContactUs = () => {
-  const buttonRef = useRef(null);
   const location = useLocation();
 
   const [formData, setFormData] = useState({
@@ -28,56 +26,36 @@ const ContactUs = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
-
+    setFormData({ ...formData, [name]: value });
     if (errors[name]) {
-      setErrors({
-        ...errors,
-        [name]: undefined,
-      });
+      setErrors({ ...errors, [name]: undefined });
     }
   };
 
   const validateForm = () => {
     const newErrors = {};
-
     if (!formData.name) newErrors.name = "Name is required";
-
     if (!formData.email) {
       newErrors.email = "Email is required";
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = "Invalid email address";
     }
-
     if (!formData.message) newErrors.message = "Message is required";
-
     return newErrors;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     const validationErrors = validateForm();
-
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
     } else {
       setErrors({});
       setLoading(true);
-
       try {
         await new Promise((resolve) => setTimeout(resolve, 2000));
-
         setSubmitted(true);
-        setFormData({
-          name: "",
-          email: "",
-          message: "",
-        });
+        setFormData({ name: "", email: "", message: "" });
       } catch (error) {
         console.error(error);
       } finally {
@@ -87,24 +65,8 @@ const ContactUs = () => {
   };
 
   useEffect(() => {
-    const button = buttonRef.current;
-
-    if (button) {
-      button.classList.add("animate-bounce");
-
-      const timeout = setTimeout(() => {
-        button.classList.remove("animate-bounce");
-      }, 3000);
-
-      return () => clearTimeout(timeout);
-    }
-  }, []);
-
-  // Prefill message for "Apply / Enquire" actions from Opportunities/Jobs pages
-  useEffect(() => {
     const prefillMessage = location?.state?.prefillMessage;
     if (!prefillMessage || submitted) return;
-
     setFormData((prev) => {
       if (prev.message) return prev;
       return { ...prev, message: prefillMessage };
@@ -112,197 +74,176 @@ const ContactUs = () => {
   }, [location?.state, submitted]);
 
   return (
-    <>
-      {/* HERO SECTION */}
-      <section className="relative min-h-[50vh] flex items-center justify-center">
-
+    <div className="bg-white selection:bg-[#002147] selection:text-white">
+      {/* HERO SECTION - Institutional Presence */}
+      <section className="relative min-h-[40vh] md:min-h-[50vh] flex items-center justify-center overflow-hidden border-b border-[#E5E4E2]">
         <img
           src={Contact}
           alt="Contact Us"
-          className="absolute w-full h-full object-cover"
+          className="absolute w-full h-full object-cover grayscale brightness-[0.2] contrast-125"
         />
-
-        <div className="absolute inset-0 bg-black/70"></div>
-
-        <div className="relative text-center max-w-3xl px-6">
-
-          <motion.h1
-            variants={fadeIn("down", 0.1)}
-            initial="hidden"
-            animate="show"
-            className="text-4xl md:text-5xl font-bold text-white"
-          >
-            Get In Touch With Us
-          </motion.h1>
-
-          <p className="text-gray-200 mt-6 text-lg">
-            Our team is ready to assist you with any inquiries about our
-            services, training programs and technology solutions.
-          </p>
-
-        </div>
-
-      </section>
-
-      {/* CONTACT SECTION */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
-
-        <div className="grid md:grid-cols-2 gap-12">
-
-          {/* CONTACT INFO */}
+        <div className="relative text-center max-w-5xl px-6 z-10">
           <motion.div
-            variants={fadeIn("right", 0.2)}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
           >
-
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">
-              Contact Information
-            </h2>
-
-            <p className="text-gray-600 mb-8">
-              Whether you have questions about our services or need assistance,
-              our team is here to help.
+            <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-serif text-white leading-[1.1] tracking-tight">
+              Connect With Our <br /> <span className="italic font-normal">Administration</span>.
+            </h1>
+            <p className="text-white/60 mt-6 sm:mt-8 text-base sm:text-lg md:text-xl font-sans max-w-2xl mx-auto leading-relaxed">
+              Our administrative team is prepared to assist with global inquiries regarding our 
+              ICT curricula, professional certification programs, and strategic technology solutions.
             </p>
+          </motion.div>
+        </div>
+      </section>
 
-            <div className="space-y-4 text-gray-700">
-
-              <p className="flex items-center gap-3">
-                <FaEnvelope className="text-blue-600" />
-                Admin@makhensaglobalictservices.com
+      {/* CONTACT CONTENT - Swiss Grid Inspired */}
+      <section className="max-w-7xl mx-auto px-6 py-16 sm:py-24 lg:py-32">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-32 items-start">
+          
+          {/* INFO COLUMN */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="space-y-16 lg:space-y-20"
+          >
+            <div>
+              <h3 className="text-[10px] tracking-[0.4em] uppercase font-bold text-gray-400 mb-6 lg:mb-8">
+                Official Inquiries
+              </h3>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#002147] mb-8 lg:mb-10 leading-[1.1] tracking-tight">
+                Institutional <br /> <span className="italic font-normal">Global</span> Presence.
+              </h2>
+              <p className="text-[#343434] text-lg leading-relaxed opacity-70 max-w-md font-sans">
+                For corporate partnerships, enrollment details, or general information, 
+                please reach out through our official institutional channels.
               </p>
-
-              <p className="flex items-center gap-3">
-                <FaPhone className="text-green-600" />
-                010 023 4034
-              </p>
-
-              <p className="flex items-start gap-3">
-                <FaMapMarkerAlt className="text-red-600 mt-1" />
-                Office 04 Makhensa Global ICT Services, Malamulele, South Africa
-              </p>
-
-              <p className="flex items-start gap-3">
-                <FaMapMarkerAlt className="text-red-600 mt-1" />
-                Uni Park Building, Nobel St, Brandwag, Bloemfontein
-              </p>
-
-              <p className="flex items-start gap-3">
-                <FaMapMarkerAlt className="text-red-600 mt-1" />
-                58-60 Landros Mare Street, Thabakgolo Building, Polokwane
-              </p>
-
             </div>
 
-            {/* SOCIAL MEDIA */}
-            <div className="flex gap-6 mt-8 text-xl">
+            <div className="space-y-12">
+              <div className="flex items-start gap-8 border-b border-[#E5E4E2] pb-10 group">
+                <FaEnvelope className="text-[#002147] text-xl mt-1 opacity-20 group-hover:opacity-100 transition-opacity" />
+                <div>
+                  <h4 className="text-[10px] tracking-[0.3em] uppercase font-black text-[#002147] mb-3">Electronic Mail</h4>
+                  <p className="text-sm text-[#343434] font-medium tracking-tight">info@makhensaict.co.za</p>
+                </div>
+              </div>
 
-              <a href="https://www.facebook.com/profile.php?id=61572482734254">
-                <FaFacebook className="text-blue-600 hover:scale-125 transition" />
-              </a>
+              <div className="flex items-start gap-8 border-b border-[#E5E4E2] pb-10 group">
+                <FaPhone className="text-[#002147] text-xl mt-1 opacity-20 group-hover:opacity-100 transition-opacity" />
+                <div>
+                  <h4 className="text-[10px] tracking-[0.3em] uppercase font-black text-[#002147] mb-3">Administrative Line</h4>
+                  <p className="text-sm text-[#343434] font-medium tracking-tight">081 833 1003</p>
+                </div>
+              </div>
 
-              <a href="https://wa.me/0818331003">
-                <FaWhatsapp className="text-green-600 hover:scale-125 transition" />
-              </a>
-
-              <a href="https://www.linkedin.com">
-                <FaLinkedin className="text-blue-700 hover:scale-125 transition" />
-              </a>
-
+              <div className="flex items-start gap-8 border-b border-[#E5E4E2] pb-10 group">
+                <FaMapMarkerAlt className="text-[#002147] text-xl mt-1 opacity-20 group-hover:opacity-100 transition-opacity" />
+                <div>
+                  <h4 className="text-[10px] tracking-[0.3em] uppercase font-black text-[#002147] mb-3">Global Headquarters</h4>
+                  <p className="text-sm text-[#343434] leading-relaxed font-medium tracking-tight">
+                    Office 04 Makhensa Global ICT Services, Malamulele, SA <br />
+                    Uni Park Building, Nobel St, Brandwag, Bloemfontein <br />
+                    58-60 Landros Mare Street, Polokwane
+                  </p>
+                </div>
+              </div>
             </div>
 
+            <div className="flex gap-10 text-2xl text-[#002147] opacity-20 border-t border-[#E5E4E2] pt-12">
+              <a href="https://facebook.com" className="hover:opacity-100 transition-all duration-300"><FaFacebook /></a>
+              <a href="https://wa.me/0818331003" className="hover:opacity-100 transition-all duration-300"><FaWhatsapp /></a>
+              <a href="https://linkedin.com" className="hover:opacity-100 transition-all duration-300"><FaLinkedin /></a>
+            </div>
           </motion.div>
 
-          {/* CONTACT FORM */}
+          {/* FORM COLUMN - Minimalist Panel */}
           <motion.div
-            variants={fadeIn("left", 0.2)}
-            initial="hidden"
-            whileInView="show"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="clay-card p-8 rounded-xl"
+            className="bg-[#F4F0EC]/40 p-8 sm:p-10 lg:p-20 border border-[#E5E4E2] relative"
           >
+            <h3 className="text-2xl md:text-3xl font-serif text-[#002147] mb-8 lg:mb-12 tracking-tight">Administrative Inquiry</h3>
 
-            <h3 className="text-2xl font-semibold text-gray-900 mb-6">
-              Send Us A Message
-            </h3>
+            {submitted ? (
+              <div className="py-24 text-center">
+                <p className="text-[#002147] font-serif text-3xl italic mb-4">Inquiry Received.</p>
+                <p className="text-xs tracking-widest uppercase font-bold text-gray-400">Our office will contact you shortly.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-12">
+                <div className="space-y-3">
+                  <label className="text-[9px] tracking-[0.4em] uppercase font-black text-gray-400">Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    autoComplete="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full bg-transparent border-b border-[#E5E4E2] py-4 focus:outline-none focus:border-[#002147] transition-colors font-sans text-sm font-medium"
+                  />
+                  {errors.name && <p className="text-red-500 text-[9px] tracking-widest uppercase font-bold mt-2">{errors.name}</p>}
+                </div>
 
-            {submitted && (
-              <p className="text-green-600 mb-4">
-                Thank you! Your message has been sent.
-              </p>
+                <div className="space-y-3">
+                  <label className="text-[9px] tracking-[0.4em] uppercase font-black text-gray-400">Institutional Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full bg-transparent border-b border-[#E5E4E2] py-4 focus:outline-none focus:border-[#002147] transition-colors font-sans text-sm font-medium"
+                  />
+                  {errors.email && <p className="text-red-500 text-[9px] tracking-widest uppercase font-bold mt-2">{errors.email}</p>}
+                </div>
+
+                <div className="space-y-3">
+                  <label className="text-[9px] tracking-[0.4em] uppercase font-black text-gray-400">Nature of Inquiry</label>
+                  <textarea
+                    name="message"
+                    rows="4"
+                    value={formData.message}
+                    onChange={handleChange}
+                    className="w-full bg-transparent border-b border-[#E5E4E2] py-4 focus:outline-none focus:border-[#002147] transition-colors font-sans text-sm font-medium resize-none leading-relaxed"
+                  />
+                  {errors.message && <p className="text-red-500 text-[9px] tracking-widest uppercase font-bold mt-2">{errors.message}</p>}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-[#002147] text-white py-6 text-[10px] tracking-[0.4em] uppercase font-black hover:bg-[#002147]/95 transition-all shadow-2xl disabled:opacity-50 mt-8"
+                >
+                  {loading ? "Processing Submission..." : "Submit Inquiry"}
+                </button>
+              </form>
             )}
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full border border-gray-300 p-3 rounded-md focus:outline-none focus:border-blue-600"
-              />
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full border border-gray-300 p-3 rounded-md focus:outline-none focus:border-blue-600"
-              />
-
-              <textarea
-                name="message"
-                rows="5"
-                placeholder="Your Message"
-                value={formData.message}
-                onChange={handleChange}
-                className="w-full border border-gray-300 p-3 rounded-md focus:outline-none focus:border-blue-600"
-              />
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-blue-700 text-white py-3 rounded-md font-semibold hover:bg-blue-800 transition"
-              >
-                {loading ? "Sending..." : "Send Message"}
-              </button>
-
-            </form>
-
           </motion.div>
 
         </div>
-
       </section>
 
-      {/* GOOGLE MAP */}
-      <section className="max-w-7xl mx-auto px-6 pb-16">
-
-        <iframe
-          width="100%"
-          height="400"
-          src="https://maps.google.com/maps?width=100%&height=400&hl=en&q=Makhensa%20Global%20&ll=-23.0004206,30.6912809&z=14&ie=UTF8&iwloc=B&output=embed"
-          className="rounded-xl shadow-xl"
-          title="Google Map"
-        />
-
+      {/* GEOGRAPHIC LOCATION SECTION */}
+      <section className="px-6 pb-24 lg:pb-32">
+        <div className="max-w-7xl mx-auto border border-[#E5E4E2] p-2 bg-[#F4F0EC]/20">
+          <div className="h-[500px] w-full bg-gray-100 overflow-hidden">
+            <iframe
+              width="100%"
+              height="100%"
+              src="https://maps.google.com/maps?width=100%&height=400&hl=en&q=Makhensa%20Global%20&ll=-23.0004206,30.6912809&z=14&ie=UTF8&iwloc=B&output=embed"
+              className="grayscale brightness-110 contrast-125 opacity-70"
+              title="Institutional Geographic Location"
+              style={{ filter: 'grayscale(100%)' }}
+            />
+          </div>
+        </div>
       </section>
-
-      {/* WHATSAPP BUTTON */}
-      <div className="fixed bottom-6 right-6 z-50">
-        <a
-          ref={buttonRef}
-          href="https://wa.me/0818331003"
-          className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full shadow-xl flex items-center gap-2"
-        >
-          Chat With Us
-          <FaWhatsapp />
-        </a>
-      </div>
-    </>
+    </div>
   );
 };
 

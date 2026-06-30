@@ -5,6 +5,7 @@ import FirstPage from './components/FirstPage';
 import ContactUs from './components/ContactUs';
 import About from './components/About';
 import Footer from './components/Footer';
+import WhatsAppButton from './components/WhatsAppButton';
 import Services from './components/Services';
 import ServicesItems from './components/ServicesItems';
 import ScrollToTop from './components/ScrollToTop'; // Import the ScrollToTop component
@@ -18,6 +19,7 @@ const App = () => {
             <div className='min-h-screen flex flex-col'>
                 <NavBar />
                 <ScrollToTop /> {/* Add ScrollToTop here */}
+                <WhatsAppButton />
                 <main className="flex-grow">
                     <Routes>
                         <Route path="/" element={<FirstPage />} />

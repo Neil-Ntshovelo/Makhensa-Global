@@ -1,196 +1,162 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import AboutImage from "../assets/aboutImage.jpg";
-import { FaWhatsapp } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import Testimony from "./Testimony";
 
 const About = () => {
-  const buttonRef = useRef(null);
-
-  useEffect(() => {
-    const button = buttonRef.current;
-    if (button) {
-      button.classList.add("animate-bounce");
-      const timeout = setTimeout(() => {
-        button.classList.remove("animate-bounce");
-      }, 3000);
-      return () => clearTimeout(timeout);
-    }
-  }, []);
-
   return (
-    <>
-      {/* HERO SECTION */}
-      <section className="relative min-h-[60vh] flex items-center justify-center">
-
+    <div className="bg-white">
+      {/* HERO SECTION - Institutional Editorial Style */}
+      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
         <img
           src={AboutImage}
           alt="Business Education"
-          className="absolute w-full h-full object-cover"
+          className="absolute w-full h-full object-cover grayscale brightness-50 contrast-125"
         />
-
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"></div>
-
-        <div className="relative text-center max-w-4xl px-6">
-          <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight">
-            Building Future Leaders Through
-            <span className="text-cyan-400"> Technology & Business</span>
+        <div className="relative text-center max-w-5xl px-6 z-10">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-serif text-white leading-[1.1] tracking-tight">
+            Building Future Leaders Through <br />
+            <span className="italic font-normal">Technology</span> & Business.
           </h1>
-
-          <p className="mt-6 text-lg md:text-xl text-gray-200">
-            At Makhensa Global ICT & Business College we equip individuals
-            with practical skills, entrepreneurial knowledge and innovative
-            technology solutions to succeed in today's digital economy.
+          <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-white/80 max-w-2xl mx-auto font-sans leading-relaxed">
+            At Makhensa Global, we equip individuals with technical immersion, 
+            entrepreneurial rigor, and the strategic foresight to navigate 
+            the global digital economy.
           </p>
         </div>
       </section>
 
-      {/* VISION SECTION */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
-
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900">Our Vision</h2>
-          <p className="text-gray-600 mt-2">
-            Empowering individuals and businesses to thrive through education,
-            entrepreneurship and innovation.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-          {visionData.map((vision, index) => (
-            <VisionCard key={index} content={vision.content} />
-          ))}
-        </div>
-      </section>
-
-      {/* MISSION SECTION */}
-      <section className="bg-gray-50 py-16">
-
-        <div className="max-w-5xl mx-auto px-6">
-
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900">
-              Our Mission
+      {/* CORE IDENTITY SECTIONS */}
+      <div className="max-w-7xl mx-auto px-6 py-16 sm:py-24 lg:py-32 space-y-24 sm:space-y-32 lg:space-y-48">
+        
+        {/* VISION: Institutional Column Layout */}
+        <section className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-start">
+          <div className="lg:w-1/3 shrink-0">
+            <h3 className="text-[10px] tracking-[0.4em] uppercase font-bold text-gray-400 mb-6">
+              Institutional Vision
+            </h3>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-[#002147] leading-[1.1] tracking-tight">
+              A Global <br /> <span className="italic font-normal">Standard</span>.
             </h2>
-            <p className="text-gray-600 mt-4">
-              Our mission is to empower individuals with the skills,
-              resources and confidence needed to succeed in business
-              and technology.
+          </div>
+          <div className="lg:w-2/3 border-l-0 lg:border-l border-[#E5E4E2] pl-0 lg:pl-16">
+            <p className="text-lg sm:text-xl md:text-2xl text-[#343434] leading-relaxed mb-10 sm:mb-16 font-sans">
+              Empowering individuals and businesses to thrive through structured 
+              professional education, ethical entrepreneurship, and continuous 
+              technical innovation.
             </p>
+            <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">
+              {visionData.map((vision, index) => (
+                <div key={index} className="space-y-4">
+                  <div className="w-12 h-[1px] bg-[#002147]"></div>
+                  <p className="text-[#343434] text-sm leading-relaxed opacity-70 font-sans">
+                    {vision.content}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
+        </section>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {missionData.map((mission, index) => (
-              <div
-                key={index}
-                className="clay-card p-6 rounded-xl hover:transform hover:-translate-y-0.5 transition"
-              >
-                <h3 className="font-semibold text-blue-700 mb-2">
-                  {mission.title}
-                </h3>
-
-                <p className="text-gray-600 text-sm">
-                  {mission.description}
-                </p>
-              </div>
-            ))}
+        {/* MISSION: Reversed Grid Layout */}
+        <section className="flex flex-col lg:flex-row-reverse gap-12 lg:gap-24 items-start">
+          <div className="lg:w-1/3 shrink-0 lg:text-right">
+            <h3 className="text-[10px] tracking-[0.4em] uppercase font-bold text-gray-400 mb-6">
+              Our Mission
+            </h3>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-[#002147] leading-[1.1] tracking-tight">
+              Strategic <br /> <span className="italic font-normal">Advancement</span>.
+            </h2>
           </div>
+          <div className="lg:w-2/3 border-l-0 lg:border-r border-[#E5E4E2] pl-0 lg:pl-0 lg:pr-16">
+            <p className="text-lg sm:text-xl md:text-2xl text-[#343434] leading-relaxed mb-10 sm:mb-16 font-sans">
+              To provide the specialized resources, high-level mentorship, and technical 
+              rigor required to cultivate professional confidence and enterprise-grade skillsets.
+            </p>
+            <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+              {missionData.map((mission, index) => (
+                <div key={index} className="border-t border-[#E5E4E2] pt-8 group">
+                  <h4 className="text-[11px] tracking-[0.2em] uppercase font-black text-[#002147] mb-4 group-hover:italic transition-all">
+                    {mission.title}
+                  </h4>
+                  <p className="text-[#343434] text-xs leading-relaxed opacity-70 font-sans">
+                    {mission.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
 
+      {/* INSTITUTIONAL ANCHOR */}
+      <section className="py-20 sm:py-24 lg:py-32 bg-[#002147] text-white overflow-hidden relative">
+        <div className="max-w-4xl mx-auto px-6 text-center z-10 relative">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif mb-8 lg:mb-10 leading-tight">
+            Discover Our Institutional <br /> <span className="italic font-normal">Excellence</span>.
+          </h2>
+          <p className="text-white/70 text-lg md:text-xl mb-10 lg:mb-14 max-w-2xl mx-auto leading-relaxed font-sans">
+            Explore our comprehensive range of ICT curricula and specialized consulting 
+            solutions designed to accelerate professional growth and enterprise success.
+          </p>
+          <Link
+            to="/services-items"
+            className="inline-block px-12 py-5 bg-white text-[#002147] text-xs tracking-[0.3em] uppercase font-bold hover:bg-gray-100 transition-colors shadow-2xl"
+          >
+            View Our Services
+          </Link>
         </div>
       </section>
 
-      {/* CTA SECTION */}
-      <section className="py-16 bg-blue-900 text-white text-center">
-
-        <h2 className="text-3xl font-bold mb-4">
-          Discover Our Programs & Services
-        </h2>
-
-        <p className="max-w-2xl mx-auto text-blue-100 mb-8">
-          Explore the wide range of ICT training, consulting services and
-          innovative technology solutions we provide to help individuals
-          and businesses grow.
-        </p>
-
-        <Link
-          to="/services-items"
-          className="bg-cyan-400 text-blue-900 px-8 py-3 rounded-lg font-semibold hover:bg-cyan-500 transition"
-        >
-          View Our Services
-        </Link>
-
-      </section>
-
-      {/* TESTIMONIALS */}
-      <Testimony />
-
-      {/* WHATSAPP FLOATING BUTTON */}
-      <div className="fixed bottom-6 right-6 z-50">
-        <a
-          ref={buttonRef}
-          href="https://wa.me/0818331003?text=Hello!%20I%20would%20like%20to%20know%20more%20about%20your%20services."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full shadow-xl flex items-center gap-2 transition"
-        >
-          Chat With Us
-          <FaWhatsapp />
-        </a>
+      {/* TESTIMONIALS BAND */}
+      <div className="bg-[#F4F0EC]/50 py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <Testimony />
+        </div>
       </div>
-    </>
+    </div>
   );
 };
-
-const VisionCard = ({ content }) => (
-  <div className="clay-card p-6 rounded-xl hover:transform hover:-translate-y-0.5 transition">
-    <p className="text-gray-600 leading-relaxed">{content}</p>
-  </div>
-);
 
 const visionData = [
   {
     content:
-      "Makhensa Global ICT & Business College bridges the gap between established businesses and emerging enterprises, ensuring that all businesses can participate in South Africa’s growing economy."
+      "Bridging the gap between established businesses and emerging enterprises, ensuring inclusive participation in the global digital economy."
   },
   {
     content:
-      "We empower individuals to create their own businesses, promoting independence, innovation and entrepreneurial thinking."
+      "Empowering individuals to establish independent, innovative enterprises through rigorous entrepreneurial thinking and technical mastery."
   },
   {
     content:
-      "We provide tools, resources and mentorship to help aspiring entrepreneurs overcome challenges and successfully launch their businesses."
+      "Providing the strategic tools and mentorship required to overcome operational challenges in the rapidly evolving global technology landscape."
   },
   {
     content:
-      "Through entrepreneurship and digital skills development, we aim to strengthen communities, create jobs and contribute to sustainable economic growth."
+      "Strengthening communities through sustainable economic growth driven by specialized technology development and high-value job creation."
   }
 ];
 
 const missionData = [
   {
-    title: "Fostering Entrepreneurship",
+    title: "Fostering Innovation",
     description:
-      "We cultivate an entrepreneurial mindset that encourages innovation, creativity and self-reliance."
+      "Cultivating a professional mindset that prioritizes creativity, self-reliance, and technical precision in every endeavor."
   },
   {
-    title: "Bridging the Gap",
+    title: "Strategic Mentorship",
     description:
-      "We connect emerging entrepreneurs with established businesses to encourage mentorship and collaboration."
+      "Connecting emerging talent with established industry leaders to encourage high-level collaboration and institutional knowledge transfer."
   },
   {
-    title: "Providing Resources",
+    title: "Resource Delivery",
     description:
-      "Our programs include workshops, networking opportunities and expert guidance to help students succeed."
+      "Providing the expert guidance, specialized workshops, and technical tools required to translate ambition into measurable results."
   },
   {
-    title: "Promoting Inclusivity",
+    title: "Inclusive Access",
     description:
-      "We ensure individuals from diverse backgrounds have equal access to quality education and opportunities."
-  },
-  {
-    title: "Driving Economic Growth",
-    description:
-      "By empowering entrepreneurs, we help create jobs and build stronger communities across South Africa."
+      "Ensuring that quality technology education and strategic resources are accessible to diverse talent across all sectors of society."
   }
 ];
 
