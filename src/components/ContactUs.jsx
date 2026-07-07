@@ -128,7 +128,7 @@ const ContactUs = () => {
                 <FaEnvelope className="text-[#002147] text-xl mt-1 opacity-20 group-hover:opacity-100 transition-opacity" />
                 <div>
                   <h4 className="text-[10px] tracking-[0.3em] uppercase font-black text-[#002147] mb-3">Electronic Mail</h4>
-                  <p className="text-sm text-[#343434] font-medium tracking-tight">info@makhensaict.co.za</p>
+                  <p className="text-sm text-[#343434] font-medium tracking-tight">admin@makhensaglobalictservice.com</p>
                 </div>
               </div>
 
@@ -136,7 +136,7 @@ const ContactUs = () => {
                 <FaPhone className="text-[#002147] text-xl mt-1 opacity-20 group-hover:opacity-100 transition-opacity" />
                 <div>
                   <h4 className="text-[10px] tracking-[0.3em] uppercase font-black text-[#002147] mb-3">Administrative Line</h4>
-                  <p className="text-sm text-[#343434] font-medium tracking-tight">081 833 1003</p>
+                  <p className="text-sm text-[#343434] font-medium tracking-tight">010 023 4034</p>
                 </div>
               </div>
 

@@ -89,11 +89,11 @@ const Footer = () => {
             </li>
             <li className="flex items-start gap-4 group">
               <FaPhone className="mt-1 text-white/20 group-hover:text-white transition-colors" />
-              <span className="opacity-80">081 833 1003</span>
+              <span className="opacity-80">010 023 4034</span>
             </li>
             <li className="flex items-start gap-4 group">
               <FaEnvelope className="mt-1 text-white/20 group-hover:text-white transition-colors" />
-              <span className="opacity-80 break-all">info@makhensaict.co.za</span>
+              <span className="opacity-80 break-all">admin@makhensaglobalictservice.com</span>
             </li>
           </ul>
         </div>
