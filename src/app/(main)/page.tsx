@@ -44,7 +44,7 @@ export default function Home() {
       <Hero />
       
       {/* About Preview */}
-      <section className="py-32 bg-white overflow-hidden">
+      <section className="py-10 bg-slate-100 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-20">
             <motion.div 
@@ -54,7 +54,7 @@ export default function Home() {
               transition={{ duration: 0.8 }}
               className="flex-1 relative"
             >
-              <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white">
+              <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl border-8 border-x-red-500 border-y-blue-300">
                 <img 
                   src={WelcomeImage.src} 
                   alt="AMESA Limpopo Community" 
@@ -66,12 +66,12 @@ export default function Home() {
               <div className="absolute -top-10 -left-10 w-40 h-40 bg-primary/10 rounded-full z-0 blur-2xl" />
               
               <div className="absolute bottom-10 left-10 z-20 bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-xl border border-white flex items-center space-x-4 max-w-xs">
-                <div className="w-12 h-12 bg-secondary rounded-2xl flex items-center justify-center text-slate-900 shadow-lg">
+                <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-slate-700 shadow-lg">
                   <Star size={24} fill="currentColor" />
                 </div>
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Our Mission</p>
-                  <p className="text-slate-900 font-poppins font-bold text-sm leading-tight">Inspiring Innovation in Limpopo Classrooms</p>
+                  <p className="text-slate-800 font-poppins font-bold text-sm leading-tight">Inspiring Innovation in Limpopo Classrooms</p>
                 </div>
               </div>
             </motion.div>
@@ -95,14 +95,14 @@ export default function Home() {
                 className="mb-8"
               />
               
-              <p className="text-slate-500 text-lg mb-10 leading-relaxed font-medium">
+              <p className="text-slate-500 text-md mb-10 leading-relaxed font-medium">
                 We are a community of dedicated educators, researchers, and learners working together to transform 
                 the quality of mathematics education across our province through collaboration and excellence.
               </p>
               
               <div className="grid grid-cols-2 gap-8 mb-12">
                 <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center text-primary">
+                  <div className="w-10 h-10 bg-slate-200 rounded-xl flex items-center justify-center text-primary">
                     <Sparkles size={20} />
                   </div>
                   <div>
@@ -111,7 +111,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center text-primary">
+                  <div className="w-10 h-10 bg-slate-300 rounded-xl flex items-center justify-center text-primary">
                     <BookOpen size={20} />
                   </div>
                   <div>
@@ -135,7 +135,7 @@ export default function Home() {
       <Stats />
 
       {/* Upcoming Events */}
-      <section className="py-32 bg-slate-50 relative overflow-hidden">
+      <section className="py-10 bg-slate-50 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

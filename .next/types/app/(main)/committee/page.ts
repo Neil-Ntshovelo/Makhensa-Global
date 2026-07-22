@@ -1,4 +1,4 @@
-// File: C:\Users\DIGMAC015\Downloads\Makhensa-Global\src\app\(main)\committee\page.tsx
+// File: C:\Users\DIGMAC015\Downloads\AMESA\src\app\(main)\committee\page.tsx
 import * as entry from '../../../../../src/app/(main)/committee/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

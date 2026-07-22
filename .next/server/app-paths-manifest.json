@@ -1,7 +1,9 @@
 {
-  "/(main)/resources/page": "app/(main)/resources/page.js",
-  "/(main)/contact/page": "app/(main)/contact/page.js",
-  "/(main)/about/page": "app/(main)/about/page.js",
   "/(main)/page": "app/(main)/page.js",
-  "/(main)/gallery/page": "app/(main)/gallery/page.js"
+  "/admin/events/page": "app/admin/events/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/admin/news/page": "app/admin/news/page.js",
+  "/admin/gallery/page": "app/admin/gallery/page.js",
+  "/(main)/committee/page": "app/(main)/committee/page.js",
+  "/admin/committee/page": "app/admin/committee/page.js"
 }

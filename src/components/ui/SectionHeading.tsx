@@ -11,7 +11,7 @@ interface SectionHeadingProps {
 const SectionHeading: React.FC<SectionHeadingProps> = ({ title, subtitle, centered = false, className }) => {
   return (
     <div className={cn("mb-12", centered && "text-center mx-auto max-w-3xl", className)}>
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-poppins font-bold text-secondary mb-6 leading-tight">
+      <h2 className="text-3xl md:text-4xl lg:text-5xl font-poppins font-bold text-slate-300 mb-6 leading-tight">
         {title}
       </h2>
       {subtitle && (

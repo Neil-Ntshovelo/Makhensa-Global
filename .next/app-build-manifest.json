@@ -21,45 +21,45 @@
       "static/chunks/main-app.js",
       "static/chunks/app/(main)/about/page.js"
     ],
-    "/(main)/committee/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(main)/committee/page.js"
-    ],
     "/(main)/events/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/(main)/events/page.js"
     ],
-    "/(main)/membership/page": [
+    "/admin/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(main)/membership/page.js"
+      "static/chunks/app/admin/page.js"
     ],
-    "/(main)/contact/page": [
+    "/admin/layout": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(main)/contact/page.js"
+      "static/chunks/app/admin/layout.js"
     ],
-    "/(main)/olympiads/page": [
+    "/admin/events/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(main)/olympiads/page.js"
+      "static/chunks/app/admin/events/page.js"
     ],
-    "/(main)/resources/page": [
+    "/admin/news/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(main)/resources/page.js"
+      "static/chunks/app/admin/news/page.js"
     ],
-    "/(main)/news/page": [
+    "/admin/gallery/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(main)/news/page.js"
+      "static/chunks/app/admin/gallery/page.js"
     ],
-    "/(main)/gallery/page": [
+    "/admin/committee/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(main)/gallery/page.js"
+      "static/chunks/app/admin/committee/page.js"
+    ],
+    "/(main)/committee/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(main)/committee/page.js"
     ]
   }
 }
